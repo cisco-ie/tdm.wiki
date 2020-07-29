@@ -22,3 +22,6 @@ The current SNMP ETL implementation uses `pysmi` to compile the MIBs to a JSON o
 
 If this is not reconcilable we may need to attempt to source information from other tooling such as the Cisco [SNMP Object Navigator](https://snmp.cloudapps.cisco.com/Support/SNMP/do/BrowseOID.do?local=en), or another third-party MIB source (of which there are many).
 
+### OID `DataPath`s not linked to `Release`/`Device`(s).
+
+OID `DataPath`s are currently not linked to any `Release`s due to support lists not being easily machine parse-able in a common manner. The support lists at ftp://ftp.cisco.com/pub/mibs/supportlists/ appear to be largely human/hand-written and do not provide enough information to derive actual product support with pointers such as "Please note that not all objects are supported in all of the listed MIBs. Please consult the documentation for further information on MIB object support." on even recent documentation. There is an inherently human expectation for deriving what MIBs are supported which must be resolved before more advanced manageability-of-manageability tooling can be built.
