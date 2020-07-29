@@ -2,7 +2,7 @@ MIB parsing is not verified in TDM. It needs to be revisited with domain experti
 
 ### OIDs missing.
 
-The number one issue here is that there are OIDs missing from what is loaded in to TDM. This implies that our MIB parsing is to some degree incorrect. For instance, `OSPF-MIB` or `ciscoFlashPartitionEntry`.
+The number one issue here is that there are OIDs missing from what is loaded in to TDM. This implies that our MIB parsing is to some degree incorrect. For instance, `OSPF-MIB` or `ciscoFlashPartitionEntry`. We must inspect the intermediary files which are compiled from the MIBs to determine if this is an issue with the way we traverse the intermediary formats exposing OIDs, the way we are parsing the OIDs themselves with `pysmi`, or fundamentally with the MIBs themselves.
 
 ### Overlapping OIDs.
 
