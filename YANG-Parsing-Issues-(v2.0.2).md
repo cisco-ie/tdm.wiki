@@ -1,6 +1,11 @@
 The following expounds on the YANG parsing problems inherent within TDM which make its information less than perfectly reliable.
 
-### Upstream YANG schemas are broken per platform.
+### Upstream published YANG missing models
+
+The published YANG models do not always include all of the necessary models to fully compile the schema.
+https://github.com/YangModels/yang/issues/375
+
+### Upstream YANG NETCONF Hello schemas are broken per platform.
 
 A critical issue for YANG parsing is that the [YangModels/yang](https://github.com/YangModels/yang/tree/master/vendor/cisco) repository does not actually have all the YANG modules it needs to for the full YANG schema. This breaks full schema parsing. An example is the following attempting to use the provided NETCONF Hello:
 
@@ -28,6 +33,8 @@ A critical issue for YANG parsing is that the [YangModels/yang](https://github.c
 ```
 
 These modules/revisions being missing or simply improperly exposed breaks correct parsing. This is a fundamental exposure issue which we currently attempt to resolve with stopgap forks in [cisco-ie/yang@fix-ietf-types-cisco](https://github.com/cisco-ie/yang/tree/fix-ietf-types-cisco) (expanded beyond simply fixing IETF types). We're simply pulling the modules from wherever they exist in other directories to fix, but upstream desires them to be [verified from the release in question](https://github.com/YangModels/yang/pull/581). This would require going through each previous release/product image and extracting the models.
+
+This is also not simply a Hello message issue - sometimes fundamental types are not published with the models as well - for instance 
 
 TDM parsing currently ignores NETCONF Hello messages and parses *every* YANG module in a directory with whatever latest revision exists.
 
